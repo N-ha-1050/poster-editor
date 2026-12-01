@@ -36,6 +36,7 @@
     "@types/unist": "^3.0.3",
     "cac": "^7.0.0",
     "monaco-editor": "^0.56.0",
+    "playwright": "^1.65.1",
     "rehype-document": "^7.0.3",
     "rehype-highlight": "^7.0.2",
     "rehype-katex": "^7.0.1",

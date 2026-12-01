@@ -14,7 +14,12 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: false,
     rollupOptions: {
-      external: [...builtinModules, ...builtinModules.map((m) => `node:${m}`)],
+      external: [
+        ...builtinModules,
+        ...builtinModules.map((m) => `node:${m}`),
+        "rehype-mermaid",
+        "playwright",
+      ],
       output: {
         entryFileNames: "cli.js",
         banner: "#!/usr/bin/env node\n",
