@@ -2,7 +2,6 @@ import rehypeFigure from "@microflash/rehype-figure"
 import rehypeDocument from "rehype-document"
 import rehypeHighlight from "rehype-highlight"
 import rehypeKatex from "rehype-katex"
-import rehypeMermaid from "rehype-mermaid"
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize"
 import rehypeStringify from "rehype-stringify"
 import { remark } from "remark"
@@ -59,7 +58,6 @@ const processor = remark()
   })
   .use(rehypeFigure)
   .use(rehypeKatex)
-  .use(rehypeMermaid, { strategy: "pre-mermaid" })
   .use(rehypeHighlight)
   .use(rehypeDocument, {
     language: "ja",
@@ -69,7 +67,6 @@ const processor = remark()
       "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.0/styles/github.min.css",
       "https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+JP:wght@100..900&family=Noto+Sans+Math&family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap",
     ],
-    js: ["https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js"],
     link: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
