@@ -31,27 +31,19 @@ function resolveAuthorsFromFrontmatter(
         .map((aff) => aff.trim())
       const authorName = frontmatterAuthor.trim()
 
-      const affiliationNumbers = affiliationNames
-        .map((affiliationName) => {
-          if (!affiliationMap.has(affiliationName)) {
-            const affiliationNumber = affiliationMap.size + 1
-            affiliationMap.set(affiliationName, affiliationNumber)
-            affiliations.push({
-              name: affiliationName,
-              number: affiliationNumber,
-            })
-          }
-          const affiliationNumber = affiliationMap.get(affiliationName)
-          if (!affiliationNumber) {
-            // This code block should never be reached!
-            console.warn(
-              `Affiliation "${affiliationName}" not found in affiliationMap.`,
-            )
-            return null
-          }
-          return affiliationNumber
+      const affiliationNumbers = affiliationNames.map((affiliationName) => {
+        const existingNumber = affiliationMap.get(affiliationName)
+        if (existingNumber !== undefined) {
+          return existingNumber
+        }
+        const affiliationNumber = affiliationMap.size + 1
+        affiliationMap.set(affiliationName, affiliationNumber)
+        affiliations.push({
+          name: affiliationName,
+          number: affiliationNumber,
         })
-        .filter((num) => num !== null)
+        return affiliationNumber
+      })
       authors.push({
         name: authorName,
         affiliationNumbers,

@@ -1,8 +1,7 @@
 import type { PosterFrontmatterStyle } from "./../style"
 
 type PosterFrontmatterAuthor =
-  | { [key: string]: string | string[] | null }
-  | string
+  { [key: string]: string | string[] | null } | string
 export type PosterFrontmatterAuthors = PosterFrontmatterAuthor[]
 
 export type PosterFrontmatter = {
