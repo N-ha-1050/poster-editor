@@ -1,0 +1,22 @@
+{
+  "name": "@n-ha-1050/poster-editor-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Poster Editor の Web エディタ",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@n-ha-1050/poster-editor-core": "*",
+    "@panzoom/panzoom": "^4.6.2",
+    "monaco-editor": "^0.58.0"
+  }
+}

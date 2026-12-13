@@ -1,0 +1,30 @@
+{
+  "name": "@n-ha-1050/poster-editor",
+  "version": "1.0.0",
+  "description": "Poster Editor の CLI ツール",
+  "license": "ISC",
+  "author": "N_ha",
+  "type": "module",
+  "bin": {
+    "poster": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsdown": "^0.23.10"
+  },
+  "dependencies": {
+    "@n-ha-1050/poster-editor-core": "1.0.0",
+    "cac": "^7.1.1"
+  }
+}
