@@ -2,7 +2,7 @@ import { createReadStream, existsSync, statSync, watch } from "node:fs"
 import { readFile } from "node:fs/promises"
 import { createServer, type ServerResponse } from "node:http"
 import { basename, dirname, extname, join, resolve } from "node:path"
-import { getHtml } from "../markdown"
+import { getHtml } from "@n-ha-1050/poster-editor-core"
 
 const MIME_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

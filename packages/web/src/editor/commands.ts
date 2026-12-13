@@ -1,5 +1,5 @@
+import { getHtml } from "@n-ha-1050/poster-editor-core"
 import * as monaco from "monaco-editor"
-import { getHtml } from "./../markdown"
 import { downloadFile, truncateWithEllipsis } from "./../utils"
 
 export const commands = [

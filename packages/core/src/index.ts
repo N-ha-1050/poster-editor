@@ -1,3 +1,4 @@
+/// <reference path="./types/microflash__rehype-figure.d.ts" />
 import rehypeFigure from "@microflash/rehype-figure"
 import rehypeDocument from "rehype-document"
 import rehypeHighlight from "rehype-highlight"
@@ -85,3 +86,9 @@ export async function getHtml(markdown: string) {
   const matter: PosterFrontmatter = file.data.matter || {}
   return { html: String(file), matter }
 }
+
+export type { PosterFrontmatterStyle } from "./style"
+export type {
+  PosterFrontmatter,
+  PosterFrontmatterAuthors,
+} from "./types/poster-frontmatter"

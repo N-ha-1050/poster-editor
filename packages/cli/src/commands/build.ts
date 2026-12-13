@@ -1,7 +1,7 @@
 import { existsSync, watch } from "node:fs"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { basename, dirname, extname, resolve } from "node:path"
-import { getHtml } from "../../markdown"
+import { getHtml } from "@n-ha-1050/poster-editor-core"
 
 export interface BuildOptions {
   output?: string

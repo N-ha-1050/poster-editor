@@ -38,6 +38,6 @@ cli
   )
 
 cli.help()
-cli.version("0.0.0")
+cli.version("1.0.0")
 
 cli.parse()

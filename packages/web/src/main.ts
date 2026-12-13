@@ -1,11 +1,12 @@
+import "./style.css"
 import "monaco-editor/esm/vs/nls/lang/ja.js"
+import { getHtml } from "@n-ha-1050/poster-editor-core"
 import * as monaco from "monaco-editor"
 import {
   createMonacoEditor,
   getEditorTheme,
   setImageDragAndDrop,
 } from "./editor"
-import { getHtml } from "./markdown"
 import { setPanzoom } from "./panzoom"
 import { debounce, downloadFile, getTypedElementById } from "./utils"
 

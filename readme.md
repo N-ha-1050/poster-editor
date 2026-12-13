@@ -11,29 +11,31 @@ author: "N_ha"
 
 ローカルの Markdown ファイルからポスター HTML を生成したり、ブラウザでリアルタイムプレビューを行うことができます。
 
+<!-- npm 公開後にコメントアウトを解除する
 #### クローン不要で直接実行する場合 (npx)
 
-プロジェクトをクローンせずに、GitHub から直接 CLI を実行できます。
+プロジェクトをクローンせずに、npm から直接 CLI を実行できます。
 
 ```bash
 # Markdown から HTML をビルド
-npx github:N-ha-1050/poster-editor build sample.md
+npx @n-ha-1050/poster-editor build sample.md
 
 # プレビューサーバーを起動
-npx github:N-ha-1050/poster-editor preview sample.md
+npx @n-ha-1050/poster-editor preview sample.md
 ```
 
-#### GitHub からインストールして利用する場合 (npm install)
+#### npm からインストールして利用する場合 (npm install)
 
 ```bash
 # グローバルにインストールして poster コマンドとして利用
-npm install -g github:N-ha-1050/poster-editor
+npm install -g @n-ha-1050/poster-editor
 poster build sample.md
 
 # 既存のプロジェクトに開発用依存関係として追加
-npm install -D github:N-ha-1050/poster-editor
+npm install -D @n-ha-1050/poster-editor
 npx poster build sample.md
 ```
+-->
 
 #### リポジトリ内から実行する場合
 
@@ -63,9 +65,9 @@ npm run poster -- preview sample.md -p 8080
 
    `git clone https://github.com/N-ha-1050/poster-editor.git && cd poster-editor`
 
-1. Node.js のインストール
+1. Node.js のインストール（動作要件: v22 以降 / 開発推奨: `.nvmrc` 記載のバージョン）
 
-    `npm -v` でインストール済みか確認できます。
+   `node -v` でバージョンを確認できます（nvm 利用時はルート直下の `.nvmrc` に合わせて `nvm use` を実行してください）。
 
    インストールされていない場合は <https://nodejs.org/ja/download> を参照してインストールしてください。
 
@@ -77,8 +79,26 @@ npm run poster -- preview sample.md -p 8080
 
    `npm run lefthook install`
 
-4. 開発サーバーの起動
+4. Web 開発サーバーの起動
 
-   `npm run dev`
+   `npm run dev:web`
 
    ブラウザで <http://localhost:5173> を開いてください。
+
+### パッケージ構成と主なコマンド
+
+このリポジトリは npm workspaces によるモノレポ構成です。
+
+- `packages/core` (`@n-ha-1050/poster-editor-core`): Markdown → HTML 変換ロジック
+- `packages/cli` (`@n-ha-1050/poster-editor`): CLI ツール (`poster`)
+- `packages/web` (`@n-ha-1050/poster-editor-web`): Web エディタ
+
+ルートディレクトリから実行できる主なコマンドは以下のとおりです。
+
+- `npm run dev:web`: Web 開発サーバーの起動
+- `npm run preview:web`: ビルド済み Web アプリのプレビュー
+- `npm run build`: 全パッケージ（`core` / `cli` / `web`）の一括ビルド
+- `npm run build:core` / `build:cli` / `build:web`: 各パッケージの個別ビルド
+- `npm run poster -- <args>`: ローカルの CLI をビルドして実行
+- `npm run typecheck`: 全ワークスペースの型チェック
+- `npm run check`: Biome によるフォーマット・Lint チェック
