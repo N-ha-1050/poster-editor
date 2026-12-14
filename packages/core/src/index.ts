@@ -90,5 +90,6 @@ export async function getHtml(markdown: string) {
 export type { PosterFrontmatterStyle } from "./style"
 export type {
   PosterFrontmatter,
+  PosterFrontmatterAuthor,
   PosterFrontmatterAuthors,
 } from "./types/poster-frontmatter"

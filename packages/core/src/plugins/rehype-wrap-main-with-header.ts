@@ -2,11 +2,11 @@ import type { Node } from "unist"
 import type { VFile } from "vfile"
 import type {
   PosterFrontmatter,
-  PosterFrontmatterAuthors,
+  PosterFrontmatterAuthor,
 } from "./../types/poster-frontmatter"
 
 function resolveAuthorsFromFrontmatter(
-  frontmatterAuthors?: PosterFrontmatterAuthors | null,
+  frontmatterAuthors?: PosterFrontmatterAuthor[] | null,
 ) {
   if (!frontmatterAuthors) {
     return { authors: [], affiliations: [] }
